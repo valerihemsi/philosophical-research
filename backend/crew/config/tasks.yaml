@@ -1,0 +1,81 @@
+research_task:
+  description: >
+    Şu konuyu felsefi, sosyolojik ve epistemolojik perspektiften araştır: {topic}
+
+    Şu soruları ele al:
+    1. Bu konunun hangi felsefi çerçeveler içinde tartışıldığını ve her çerçevenin
+       hangi epistemik varsayımlar üzerine kurulduğunu açıkla.
+    2. Konunun tarihsel ve kültürel boyutlarını — Batı dışı perspektifler dahil — incele.
+    3. Konuyla ilgili sosyolojik dinamikleri: kimin bu alanda söz söyleme hakkına
+       sahip olduğunu, kimin dışlandığını, güç ilişkilerini analiz et.
+    4. En güçlü karşıt argümanları dürüstçe sun.
+    5. Hangi kaynaklara ve perspektiflere daha fazla ağırlık verdiğini ve
+       neden verdiğini açıkça beyan et. Belirsizlikleri gizleme.
+  expected_output: >
+    En az 800 kelimelik yapılandırılmış araştırma raporu. Bölümler:
+    - Felsefi çerçeve analizi
+    - Kültürel ve tarihsel boyut
+    - Sosyolojik analiz
+    - Karşıt argümanlar
+    - Araştırmacının metodolojik beyanı ve açık sorular
+  agent: math_framework_researcher
+  output_file: research_report.md
+
+bias_analysis_task:
+  description: >
+    Araştırma raporunu Adam Smith'in Tarafsız Gözlemci yöntemiyle analiz et.
+    Konu: {topic}
+
+    Şunları sistematik olarak tespit et:
+    1. SEÇİM BİASI: Hangi perspektifler merkeze alındı, hangileri dışlandı?
+    2. TEYİT BİASI: Araştırmacı önceden benimsediği pozisyonu destekleyen
+       kanıtlara daha fazla ağırlık veriyor mu?
+    3. KÜLTÜREL AĞIRLIK: Hangi coğrafi/kültürel gelenekler ne kadar temsil aldı?
+    4. DİL VE SÖYLEM: Hangi kavramlar değer yüklü biçimde kullanılıyor?
+    5. KÖR NOKTALAR: Araştırmacının farkında olmadan yeniden ürettiği
+       yapısal eşitsizlikler neler?
+
+    Her bulgu için: doğrudan alıntı + Tarafsız Gözlemci yorumu.
+  expected_output: >
+    En az 600 kelimelik bias analizi:
+    - Her bias türü için başlık + alıntı + analiz
+    - Kültürel temsil ağırlık haritası
+    - Araştırmacının en büyük kör noktası (tek paragraf)
+    - Tarafsız Gözlemci'nin nihai değerlendirmesi
+  agent: impartial_spectator
+  output_file: bias_analysis.md
+  context:
+    - research_task
+
+synthesis_task:
+  description: >
+    Ken Wilber'ın Dört Kadran modeliyle araştırmayı ve bias analizini sentezle.
+    Konu: {topic}
+
+    Dört Kadranı şöyle uygula:
+    - ÜST-SOL (Ben / İç-Bireysel): Konuyu deneyimleyen bireyin
+      içsel fenomenolojisi, bilinç boyutu, öznel deneyim.
+    - ÜST-SAĞ (O / Dış-Bireysel): Nesnel, davranışsal, ölçülebilir boyut.
+      Empirik veriler, beyin/beden, somut mekanizmalar.
+    - ALT-SOL (Biz / İç-Kolektif): Kültür, paylaşılan anlam, dil,
+      toplulukların ortak değerleri ve yorumları.
+    - ALT-SAĞ (Onlar / Dış-Kolektif): Kurumlar, sistemler, ekonomik
+      yapılar, güç ilişkileri, altyapı.
+
+    Sentez görevi:
+    a) Her kadranın konuya nasıl baktığını açıkla.
+    b) Araştırma ve bias analizinin hangi kadranları ihmal ettiğini tespit et.
+    c) Wilber'ın Flatland eleştirisini bu tartışmaya uygula.
+    d) Gerilimleri koruyan — sahte uzlaşı değil — dürüst bir entegrasyon sun.
+  expected_output: >
+    En az 800 kelimelik entegral sentez:
+    - Her kadran için ayrı bölüm + araştırmadan somut bağlantı
+    - Dört Kadran tablosu: hangi pozisyonun hangi kadranda yaşadığı
+    - İhmal edilen kadranların tespiti
+    - Entegral yanıt taslağı
+    - Kapanış: Bu soruyu sormaya devam etmenin neden önemli olduğu
+  agent: integral_synthesizer
+  output_file: integral_synthesis.md
+  context:
+    - research_task
+    - bias_analysis_task
